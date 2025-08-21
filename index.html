@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H4CK3R P4N3L5 | Free Fire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #00ff00;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+        
+        /* Efecto de matrix */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header estilo hacker */
+        header {
+            border-bottom: 1px solid #00ff00;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            position: relative;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #00ff00;
+            animation: glitch 5s infinite;
+        }
+        
+        /* Navegación */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            gap: 10px;
+        }
+        
+        nav a {
+            color: #00ff00;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid #00ff00;
+            border-radius: 3px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        nav a:hover {
+            background-color: #00ff00;
+            color: #000;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        
+        /* Secciones */
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        section h2 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #00ff00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00ffff;
+        }
+        
+        /* Tarjetas de paneles */
+        .panels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .panel-card {
+            background: #111;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .panel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px #00ff00;
+        }
+        
+        .panel-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid #00ff00;
+        }
+        
+        .panel-info {
+            padding: 15px;
+        }
+        
+        .panel-info h3 {
+            margin-bottom: 10px;
+            color: #00ffff;
+        }
+        
+        .panel-info p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .download-btn {
+            display: block;
+            background: transparent;
+            color: #00ff00;
+            padding: 8px 0;
+            border: 1px solid #00ff00;
+            border-radius: 3px;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        
+        /* Sección de clips */
+        .clips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .clip-card {
+            background: #111;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .clip-placeholder {
+            height: 180px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #00ff00;
+        }
+        
+        .clip-info {
+            padding: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #00ff00;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Efectos de glitch y animaciones */
+        @keyframes glitch {
+            0% { text-shadow: 0 0 10px #00ff00; }
+            5% { text-shadow: -2px -2px 0 #ff00ff, 2px 2px 0 #00ffff; }
+            6% { text-shadow: 0 0 10px #00ff00; }
+            97% { text-shadow: 0 0 10px #00ff00; }
+            98% { text-shadow: -2px -2px 0 #ff00ff, 2px 2px 0 #00ffff; }
+            99% { text-shadow: 0 0 10px #00ff00; }
+            100% { text-shadow: 0 0 10px #00ff00; }
+        }
+        
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid #00ff00;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 2px;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00ff00 }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            nav a {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+            
+            .panels-grid, .clips-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efecto Matrix de fondo -->
+    <canvas id="matrix-bg"></canvas>
+    
+    <div class="container">
+        <header>
+            <h1>H4CK3R P4N3L5</h1>
+            <p class="typing-effect">// Free Fire Mods & Resources //</p>
+            
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#paneles">Paneles</a>
+                <a href="#descargas">Descargas</a>
+                <a href="#clips">Clips</a>
+                <a href="#recomendaciones">Recomendaciones</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </header>
+        
+        <section id="inicio">
+            <h2>Inicio</h2>
+            <p>Bienvenido al portal definitivo para paneles de Free Fire. Aquí encontrarás los mejores recursos, actualizaciones y herramientas para personalizar tu experiencia de juego.</p>
+            <p>> Sistema seguro y verificado</p>
+            <p>> Actualizaciones diarias</p>
+            <p>> Soporte técnico 24/7</p>
+        </section>
+        
+        <section id="paneles">
+            <h2>Paneles Disponibles</h2>
+            <div class="panels-grid">
+                <div class="panel-card">
+                    <img src="https://via.placeholder.com/300x180/222/00ff00?text=Panel+Diamante" alt="Panel Diamante" class="panel-img">
+                    <div class="panel-info">
+                        <h3>Panel Diamante</h3>
+                        <p>Efectos de diamante para tu personaje. Actualizado: 12/10/2023</p>
+                        <a href="#" class="download-btn">Descargar</a>
+                    </div>
+                </div>
+                
+                <div class="panel-card">
+                    <img src="https://via.placeholder.com/300x180/222/00ff00?text=Panel+Oro" alt="Panel Oro" class="panel-img">
+                    <div class="panel-info">
+                        <h3>Panel Oro Líquido</h3>
+                        <p>Efectos dorados que impresionarán. Actualizado: 10/10/2023</p>
+                        <a href="#" class="download-btn">Descargar</a>
+                    </div>
+                </div>
+                
+                <div class="panel-card">
+                    <img src="https://via.placeholder.com/300x180/222/00ff00?text=Panel+Neon" alt="Panel Neon" class="panel-img">
+                    <div class="panel-info">
+                        <h3>Panel Neon</h3>
+                        <p>Ilumina la batalla con efectos neón. Actualizado: 08/10/2023</p>
+                        <a href="#" class="download-btn">Descargar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="descargas">
+            <h2>Descargas</h2>
+            <p>Sección dedicada a herramientas y recursos adicionales para Free Fire.</p>
+            <div class="panels-grid">
+                <div class="panel-card">
+                    <img src="https://via.placeholder.com/300x180/222/00ff00?text=Tool+FF" alt="Herramienta FF" class="panel-img">
+                    <div class="panel-info">
+                        <h3>FF Optimizer Tool</h3>
+                        <p>Mejora el rendimiento de Free Fire en tu dispositivo.</p>
+                        <a href="#" class="download-btn">Descargar</a>
+                    </div>
+                </div>
+                
+                <div class="panel-card">
+                    <img src="https://via.placeholder.com/300x180/222/00ff00?text=Skin+Pack" alt="Skin Pack" class="panel-img">
+                    <div class="panel-info">
+                        <h3>Skin Pack 2023</h3>
+                        <p>Pack exclusivo de skins para personajes y armas.</p>
+                        <a href="#" class="download-btn">Descargar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="clips">
+            <h2>Clips Destacados</h2>
+            <p>Los mejores momentos y gameplay con nuestros paneles instalados.</p>
+            <div class="clips-container">
+                <div class="clip-card">
+                    <div class="clip-placeholder">
+                        <p>[VIDEO CLIP]</p>
+                    </div>
+                    <div class="clip-info">
+                        <h3>Gameplay con Panel Diamante</h3>
+                        <p>Mira los efectos en acción durante una partida ranked.</p>
+                    </div>
+                </div>
+                
+                <div class="clip-card">
+                    <div class="clip-placeholder">
+                        <p>[VIDEO CLIP]</p>
+                    </div>
+                    <div class="clip-info">
+                        <h3>Unboxing Panel Oro</h3>
+                        <p>Instalación y primeros pasos con el Panel Oro Líquido.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="recomendaciones">
+            <h2>Recomendaciones</h2>
+            <p>Para la mejor experiencia con nuestros paneles, sigue estas recomendaciones:</p>
+            <ul>
+                <li>> Siempre haz backup de tus datos antes de instalar</li>
+                <li>> Desactiva Google Play Protect temporalmente durante la instalación</li>
+                <li>> No compartas tus credenciales de juego</li>
+                <li>> Actualiza los paneles regularmente para evitar errores</li>
+            </ul>
+        </section>
+        
+        <section id="contacto">
+            <h2>Contacto & Soporte</h2>
+            <p>¿Problemas con la instalación? ¿Necesitas ayuda personalizada?</p>
+            <p>> Email: soporte@hackerpanels.ff</p>
+            <p>> Telegram: @hackerpanels_ff</p>
+            <p>> Discord: HackerPanelsFF#1234</p>
+        </section>
+        
+        <footer>
+            <p>H4CK3R P4N3L5 © 2023 - Free Fire Resources</p>
+            <p>Este sitio no está asociado con Garena Free Fire. Todos los recursos son para uso educativo.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Efecto Matrix para el fondo
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const letters = '01010101010101010101010101010101010101010101010101010101010101010101';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff00';
+            ctx.font = `${fontSize}px monospace`;
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 50);
+        
+        // Ajustar canvas al redimensionar ventana
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
